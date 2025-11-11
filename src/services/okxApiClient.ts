@@ -193,4 +193,131 @@ export class OkxApiClient {
       throw error;
     }
   }
+
+  // Spot Trading Methods
+  
+  async placeSpotOrder(params: {
+    instId: string;
+    side: 'buy' | 'sell';
+    ordType: 'market' | 'limit' | 'post_only' | 'fok' | 'ioc';
+    sz: string;
+    px?: string;
+    tgtCcy?: 'base_ccy' | 'quote_ccy';
+    clOrdId?: string;
+  }) {
+    await rateLimiter.checkLimit();
+    try {
+      const response = await client.submitOrder({
+        instId: params.instId,
+        tdMode: 'cash',
+        side: params.side,
+        ordType: params.ordType,
+        sz: params.sz,
+        px: params.px,
+        tgtCcy: params.tgtCcy,
+        clOrdId: params.clOrdId,
+      });
+      
+      // OKX returns an array with one order result
+      const orderResult = response[0];
+      
+      return {
+        ordId: orderResult.ordId,
+        clOrdId: orderResult.clOrdId,
+        tag: orderResult.tag,
+        sCode: orderResult.sCode,
+        sMsg: orderResult.sMsg,
+        timestamp: orderResult.ts,
+      };
+    } catch (error) {
+      console.error("Error placing spot order:", error);
+      throw error;
+    }
+  }
+
+  async cancelSpotOrder(params: {
+    instId: string;
+    ordId?: string;
+    clOrdId?: string;
+  }) {
+    await rateLimiter.checkLimit();
+    try {
+      const response = await client.cancelOrder({
+        instId: params.instId,
+        ordId: params.ordId,
+        clOrdId: params.clOrdId,
+      });
+      
+      // OKX returns an array with one cancellation result
+      const cancelResult = response[0];
+      
+      return {
+        ordId: cancelResult.ordId,
+        clOrdId: cancelResult.clOrdId,
+        sCode: cancelResult.sCode,
+        sMsg: cancelResult.sMsg,
+      };
+    } catch (error) {
+      console.error("Error cancelling spot order:", error);
+      throw error;
+    }
+  }
+
+  async getSpotTicker(instId: string) {
+    await rateLimiter.checkLimit();
+    try {
+      const response = await client.getTicker({
+        instId,
+      });
+      
+      const ticker = response[0];
+      
+      return {
+        instId: ticker.instId,
+        last: parseFloat(ticker.last),
+        lastSz: parseFloat(ticker.lastSz),
+        askPx: parseFloat(ticker.askPx),
+        askSz: parseFloat(ticker.askSz),
+        bidPx: parseFloat(ticker.bidPx),
+        bidSz: parseFloat(ticker.bidSz),
+        open24h: parseFloat(ticker.open24h),
+        high24h: parseFloat(ticker.high24h),
+        low24h: parseFloat(ticker.low24h),
+        vol24h: parseFloat(ticker.vol24h),
+        volCcy24h: parseFloat(ticker.volCcy24h),
+        sodUtc0: parseFloat(ticker.sodUtc0),
+        sodUtc8: parseFloat(ticker.sodUtc8),
+        timestamp: ticker.ts,
+      };
+    } catch (error) {
+      console.error("Error fetching spot ticker:", error);
+      throw error;
+    }
+  }
+
+  async getSpotInstruments(instId?: string) {
+    await rateLimiter.checkLimit();
+    try {
+      const response = await client.getInstruments({
+        instType: 'SPOT',
+        instId,
+      });
+      
+      return response.map((instrument) => ({
+        instId: instrument.instId,
+        baseCcy: instrument.baseCcy,
+        quoteCcy: instrument.quoteCcy,
+        minSz: parseFloat(instrument.minSz),
+        maxLmtSz: parseFloat(instrument.maxLmtSz),
+        maxMktSz: parseFloat(instrument.maxMktSz),
+        tickSz: parseFloat(instrument.tickSz),
+        lotSz: parseFloat(instrument.lotSz),
+        state: instrument.state,
+        instType: instrument.instType,
+      }));
+    } catch (error) {
+      console.error("Error fetching spot instruments:", error);
+      throw error;
+    }
+  }
 }
