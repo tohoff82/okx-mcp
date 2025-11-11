@@ -320,4 +320,195 @@ export class OkxApiClient {
       throw error;
     }
   }
+
+  // Futures Trading Methods
+  
+  async getFuturesInstruments(params: {
+    uly?: string;
+    instFamily?: string;
+    instId?: string;
+  } = {}) {
+    await rateLimiter.checkLimit();
+    try {
+      const response = await client.getInstruments({
+        instType: 'FUTURES',
+        ...params,
+      });
+      
+      return response.map((instrument) => ({
+        instId: instrument.instId,
+        uly: instrument.uly,
+        instFamily: instrument.instFamily,
+        ctVal: parseFloat(instrument.ctVal),
+        ctMult: parseFloat(instrument.ctMult),
+        ctValCcy: instrument.ctValCcy,
+        settleCcy: instrument.settleCcy,
+        minSz: parseFloat(instrument.minSz),
+        maxLmtSz: parseFloat(instrument.maxLmtSz),
+        maxMktSz: parseFloat(instrument.maxMktSz),
+        tickSz: parseFloat(instrument.tickSz),
+        lotSz: parseFloat(instrument.lotSz),
+        lever: instrument.lever,
+        state: instrument.state,
+        listTime: instrument.listTime,
+        expTime: instrument.expTime,
+        instType: instrument.instType,
+      }));
+    } catch (error) {
+      console.error("Error fetching futures instruments:", error);
+      throw error;
+    }
+  }
+
+  async getFuturesTicker(instId: string) {
+    await rateLimiter.checkLimit();
+    try {
+      const response = await client.getTicker({
+        instId,
+      });
+      
+      const ticker = response[0];
+      
+      return {
+        instId: ticker.instId,
+        last: parseFloat(ticker.last),
+        lastSz: parseFloat(ticker.lastSz),
+        askPx: parseFloat(ticker.askPx),
+        askSz: parseFloat(ticker.askSz),
+        bidPx: parseFloat(ticker.bidPx),
+        bidSz: parseFloat(ticker.bidSz),
+        open24h: parseFloat(ticker.open24h),
+        high24h: parseFloat(ticker.high24h),
+        low24h: parseFloat(ticker.low24h),
+        vol24h: parseFloat(ticker.vol24h),
+        volCcy24h: parseFloat(ticker.volCcy24h),
+        timestamp: ticker.ts,
+      };
+    } catch (error) {
+      console.error("Error fetching futures ticker:", error);
+      throw error;
+    }
+  }
+
+  async placeFuturesOrder(params: {
+    instId: string;
+    side: 'buy' | 'sell';
+    ordType: 'market' | 'limit' | 'post_only' | 'fok' | 'ioc';
+    sz: string;
+    px?: string;
+    posSide?: 'long' | 'short' | 'net';
+    tdMode: 'cross' | 'isolated';
+    ccy?: string;
+    clOrdId?: string;
+    reduceOnly?: boolean;
+  }) {
+    await rateLimiter.checkLimit();
+    try {
+      const response = await client.submitOrder({
+        instId: params.instId,
+        tdMode: params.tdMode,
+        side: params.side,
+        ordType: params.ordType,
+        sz: params.sz,
+        px: params.px,
+        posSide: params.posSide,
+        ccy: params.ccy,
+        clOrdId: params.clOrdId,
+        reduceOnly: params.reduceOnly,
+      });
+      
+      const orderResult = response[0];
+      
+      return {
+        ordId: orderResult.ordId,
+        clOrdId: orderResult.clOrdId,
+        tag: orderResult.tag,
+        sCode: orderResult.sCode,
+        sMsg: orderResult.sMsg,
+        timestamp: orderResult.ts,
+      };
+    } catch (error) {
+      console.error("Error placing futures order:", error);
+      throw error;
+    }
+  }
+
+  async cancelFuturesOrder(params: {
+    instId: string;
+    ordId?: string;
+    clOrdId?: string;
+  }) {
+    await rateLimiter.checkLimit();
+    try {
+      const response = await client.cancelOrder({
+        instId: params.instId,
+        ordId: params.ordId,
+        clOrdId: params.clOrdId,
+      });
+      
+      const cancelResult = response[0];
+      
+      return {
+        ordId: cancelResult.ordId,
+        clOrdId: cancelResult.clOrdId,
+        sCode: cancelResult.sCode,
+        sMsg: cancelResult.sMsg,
+      };
+    } catch (error) {
+      console.error("Error cancelling futures order:", error);
+      throw error;
+    }
+  }
+
+  async getFuturesPositions(params: {
+    instType?: 'FUTURES';
+    instId?: string;
+    posId?: string;
+  } = {}) {
+    await rateLimiter.checkLimit();
+    try {
+      const response = await client.getPositions({
+        instType: params.instType || 'FUTURES',
+        instId: params.instId,
+        posId: params.posId,
+      });
+      
+      return response.map((position) => ({
+        instId: position.instId,
+        instType: position.instType,
+        mgnMode: position.mgnMode,
+        posId: position.posId,
+        posSide: position.posSide,
+        pos: parseFloat(position.pos),
+        availPos: parseFloat(position.availPos),
+        avgPx: parseFloat(position.avgPx),
+        upl: parseFloat(position.upl),
+        uplRatio: parseFloat(position.uplRatio),
+        lever: parseFloat(position.lever),
+        liqPx: parseFloat(position.liqPx),
+        markPx: parseFloat(position.markPx),
+        margin: parseFloat(position.margin),
+        mgnRatio: parseFloat(position.mgnRatio),
+        imr: parseFloat(position.imr),
+        mmr: parseFloat(position.mmr),
+        ccy: position.ccy,
+        notionalUsd: parseFloat(position.notionalUsd),
+        adl: position.adl,
+        last: parseFloat(position.last),
+        deltaBS: parseFloat(position.deltaBS),
+        deltaPA: parseFloat(position.deltaPA),
+        gammaBS: parseFloat(position.gammaBS),
+        gammaPA: parseFloat(position.gammaPA),
+        vegaBS: parseFloat(position.vegaBS),
+        vegaPA: parseFloat(position.vegaPA),
+        thetaBS: parseFloat(position.thetaBS),
+        thetaPA: parseFloat(position.thetaPA),
+        cTime: position.cTime,
+        uTime: position.uTime,
+      }));
+    } catch (error) {
+      console.error("Error fetching futures positions:", error);
+      throw error;
+    }
+  }
 }

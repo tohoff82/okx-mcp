@@ -208,30 +208,32 @@ If you're using VS Code with GitHub Copilot, you can configure the OKX MCP serve
 
 This MCP server provides the following tools for AI assistants:
 
-### 1. Get Account Summary
+### Portfolio & Account Management
+
+#### 1. Get Account Summary
 - **Tool**: `get_account_summary`
 - **Description**: Get aggregated portfolio metrics including total value and asset allocation
 - **Parameters**: None
 
-### 2. Get Portfolio
+#### 2. Get Portfolio
 - **Tool**: `get_portfolio`
 - **Description**: Get detailed information about all assets in your account
 - **Parameters**: None
 - **Returns**: List of currencies with balances, available amounts, and USDT values
 
-### 3. Get Positions
+#### 3. Get Positions
 - **Tool**: `get_positions`
 - **Description**: Get all open derivative trading positions
 - **Parameters**: None
 - **Returns**: Position details including size, entry price, and unrealized P&L
 
-### 4. Get Open Orders
+#### 4. Get Open Orders
 - **Tool**: `get_open_orders`
 - **Description**: Get all currently open trading orders
 - **Parameters**: None
 - **Returns**: Order details including symbol, type, price, and status
 
-### 5. Get Order History
+#### 5. Get Order History
 - **Tool**: `get_order_history`
 - **Description**: Get historical filled orders for analysis
 - **Parameters**:
@@ -239,6 +241,102 @@ This MCP server provides the following tools for AI assistants:
   - `begin` (optional): Start timestamp
   - `end` (optional): End timestamp
 - **Returns**: Historical order data with execution details
+
+### Spot Trading
+
+#### 6. Get Spot Instruments
+- **Tool**: `get_spot_instruments`
+- **Description**: Get available spot trading pairs and their specifications
+- **Parameters**:
+  - `instId` (optional): Specific instrument ID to filter
+- **Returns**: Instrument details including min/max sizes, tick size, and trading state
+
+#### 7. Get Spot Ticker
+- **Tool**: `get_spot_ticker`
+- **Description**: Get real-time market data for a spot trading pair
+- **Parameters**:
+  - `instId` (required): Trading pair (e.g., "BTC-USDT")
+- **Returns**: Current price, bid/ask, 24h volume, and other market data
+
+#### 8. Place Spot Order
+- **Tool**: `place_spot_order`
+- **Description**: Place a spot trading order
+- **Parameters**:
+  - `instId` (required): Trading pair (e.g., "BTC-USDT")
+  - `side` (required): "buy" or "sell"
+  - `ordType` (required): "market", "limit", "post_only", "fok", or "ioc"
+  - `sz` (required): Quantity
+  - `px` (conditional): Price (required for limit orders)
+  - `tgtCcy` (optional): "base_ccy" or "quote_ccy"
+  - `clOrdId` (optional): Client order ID
+- **Returns**: Order result with order ID
+
+#### 9. Cancel Spot Order
+- **Tool**: `cancel_spot_order`
+- **Description**: Cancel a pending spot order
+- **Parameters**:
+  - `instId` (required): Trading pair
+  - `ordId` (optional): OKX order ID (use this OR clOrdId)
+  - `clOrdId` (optional): Client order ID (use this OR ordId)
+- **Returns**: Cancellation result
+
+### Futures Trading
+
+#### 10. Get Futures Instruments
+- **Tool**: `get_futures_instruments`
+- **Description**: Get available futures contracts and their specifications
+- **Parameters**:
+  - `uly` (optional): Underlying asset (e.g., "BTC-USD")
+  - `instFamily` (optional): Instrument family
+  - `instId` (optional): Specific instrument ID
+- **Returns**: Contract specifications including leverage, expiration, and settlement details
+
+#### 11. Get Futures Ticker
+- **Tool**: `get_futures_ticker`
+- **Description**: Get real-time market data for a futures contract
+- **Parameters**:
+  - `instId` (required): Contract ID (e.g., "BTC-USD-250328", "ETH-USDT-SWAP")
+- **Returns**: Current price, bid/ask, 24h volume, and other market data
+
+#### 12. Place Futures Order
+- **Tool**: `place_futures_order`
+- **Description**: Place a futures order with leverage support
+- **Parameters**:
+  - `instId` (required): Contract ID
+  - `side` (required): "buy" or "sell"
+  - `ordType` (required): "market", "limit", "post_only", "fok", or "ioc"
+  - `sz` (required): Quantity in contracts
+  - `px` (conditional): Price (required for limit orders)
+  - `tdMode` (required): "cross" or "isolated"
+  - `posSide` (optional): "long", "short", or "net"
+  - `ccy` (optional): Margin currency
+  - `clOrdId` (optional): Client order ID
+  - `reduceOnly` (optional): Only reduce positions
+- **Returns**: Order result with order ID
+
+#### 13. Cancel Futures Order
+- **Tool**: `cancel_futures_order`
+- **Description**: Cancel a pending futures order
+- **Parameters**:
+  - `instId` (required): Contract ID
+  - `ordId` (optional): OKX order ID (use this OR clOrdId)
+  - `clOrdId` (optional): Client order ID (use this OR ordId)
+- **Returns**: Cancellation result
+
+#### 14. Get Futures Positions
+- **Tool**: `get_futures_positions`
+- **Description**: Get current futures positions with detailed metrics
+- **Parameters**:
+  - `instId` (optional): Filter by specific contract
+  - `posId` (optional): Filter by position ID
+- **Returns**: Position details including leverage, PnL, liquidation price, and margin
+
+## Trading Documentation
+
+For detailed information about trading features:
+
+- **[Spot Trading Guide](docs/SPOT_TRADING.md)** - Complete guide to spot trading features
+- **[Futures Trading Guide](docs/FUTURES_TRADING.md)** - Complete guide to futures trading with leverage
 
 ## Development
 
