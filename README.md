@@ -614,6 +614,9 @@ MIT License - see [LICENSE](LICENSE) file for details.
 
 ## 🆘 Support
 
+### **💳 Support Our Development**
+**[🔗 Donate via Monobank →](https://send.monobank.ua/4yPJS8ta1c)**
+
 If you encounter issues or have questions:
 
 1. **Check Documentation**: Review the [docs/](docs/) folder for detailed guides
@@ -667,7 +670,6 @@ If you encounter issues or have questions:
 ## 🔗 Links
 
 - **Repository**: [https://github.com/tohoff82/okx-mcp](https://github.com/tohoff82/okx-mcp)
-- **NPM Package**: [https://www.npmjs.com/package/okx-mcp](https://www.npmjs.com/package/okx-mcp)
 - **OKX API Docs**: [https://www.okx.com/docs-v5/en/](https://www.okx.com/docs-v5/en/)
 - **MCP Documentation**: [https://modelcontextprotocol.io/](https://modelcontextprotocol.io/)
 
