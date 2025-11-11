@@ -29,11 +29,11 @@ We take security vulnerabilities seriously. If you discover a security issue, pl
 ### How to Report
 
 **For sensitive security issues, please email directly:**
-- 📧 **Email**: [me@maxbarinov.com](mailto:me@maxbarinov.com)
+- 📧 **Email**: [me@tymokhov.info](mailto:roman@tymokhov.info)
 - 📧 **Subject**: `[SECURITY] OKX MCP - [Brief Description]`
 
 **For general security questions:**
-- Create an issue on [GitHub Issues](https://github.com/maxbarinov/okx-mcp/issues) with the `security` label
+- Create an issue on [GitHub Issues](https://github.com/tohoff82/okx-mcp/issues) with the `security` label
 
 ### What to Include
 
@@ -59,8 +59,8 @@ Please provide as much information as possible:
 
 For security-related questions or concerns:
 
-- **Primary Contact**: [me@maxbarinov.com](mailto:me@maxbarinov.com)
-- **GitHub**: [@mbarinov](https://github.com/mbarinov)
+- **Primary Contact**: [me@tymokhov.info](mailto:roman@tymokhov.info)
+- **GitHub**: [@tohoff82](https://github.com/tohoff82)
 - **Response Time**: Within 48 hours for security issues
 
 ---
