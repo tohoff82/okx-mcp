@@ -1,7 +1,7 @@
 {
   "name": "okx-mcp",
-  "version": "0.2.0",
-  "description": "OKX MCP (Model Context Protocol) server providing trading and portfolio management tools",
+  "version": "0.3.0",
+  "description": "OKX MCP (Model Context Protocol) server providing comprehensive trading and portfolio management tools with spot and futures trading support",
   "keywords": [
     "mcp",
     "model-context-protocol",
@@ -40,23 +40,22 @@
     "asset-management"
   ],
   "author": {
-    "name": "Max Barinov",
-    "url": "https://maxbarinov.com",
-    "email": "max.barinov@wrkdn.com"
+    "name": "Tohoff",
+    "url": "https://github.com/tohoff82"
   },
   "license": "MIT",
   "funding": {
     "type": "individual",
-    "url": "https://github.com/sponsors/maxbarinov"
+    "url": "https://github.com/sponsors/tohoff82"
   },
   "displayName": "OKX MCP Server",
-  "homepage": "https://github.com/maxbarinov/okx-mcp#readme",
+  "homepage": "https://github.com/tohoff82/okx-mcp#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/maxbarinov/okx-mcp.git"
+    "url": "git+https://github.com/tohoff82/okx-mcp.git"
   },
   "bugs": {
-    "url": "https://github.com/maxbarinov/okx-mcp/issues"
+    "url": "https://github.com/tohoff82/okx-mcp/issues"
   },
   "engines": {
     "node": ">=20.0.0"

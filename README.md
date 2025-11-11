@@ -6,54 +6,82 @@
 [![Node.js Version](https://img.shields.io/node/v/okx-mcp.svg)](https://nodejs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-Ready-blue.svg)](https://www.typescriptlang.org)
 
-A Model Context Protocol (MCP) server that provides access to OKX trading and portfolio management functionality. This package allows AI assistants to interact with your OKX account to retrieve portfolio information, trading positions, order history, and more.
+A comprehensive Model Context Protocol (MCP) server that provides AI assistants with full access to OKX cryptocurrency exchange functionality. Manage your portfolio, execute spot and futures trades, and analyze your trading performance through natural language conversations with Claude Desktop or GitHub Copilot.
 
-**This MCP server is designed with security as a top priority.** Here's what makes it safe to use:
+## ⚡ Features
 
-### 🔒 **Built-in Security Features**
-- **Read-Only Access**: The server only requires read permissions - it cannot place trades or withdraw funds
-- **Local Processing**: All data is processed locally on your machine and never stored or transmitted to third parties
-- **No Data Persistence**: Your trading data is never saved to disk or cached permanently
-- **Direct API Communication**: Connects directly to OKX APIs without intermediary servers
+- **📊 Portfolio Management** - View balances, asset allocation, and account summary
+- **💹 Spot Trading** - Place and cancel spot market/limit orders
+- **🚀 Futures Trading** - Trade with leverage using cross/isolated margin modes
+- **📈 Market Data** - Real-time tickers, instruments, and trading pairs
+- **📝 Order Management** - Track open orders, view history, and manage positions
+- **🔐 Security First** - Local processing, direct API communication, no data persistence
 
-## What You Can Do
+## 🔒 Security Model
+
+**Important:** This MCP server provides **full trading capabilities**, including the ability to place and cancel both spot and futures orders. While it cannot withdraw funds, it can execute trades that may result in financial loss.
+
+### Security Features
+- ✅ **Local Processing** - All data processed on your machine
+- ✅ **Direct API Access** - Communicates directly with OKX, no intermediaries
+- ✅ **No Data Persistence** - Trading data never saved to disk
+- ✅ **Environment-Based Credentials** - API keys stored in config, not in code
+- ⚠️ **Trading Enabled** - Can place/cancel spot and futures orders (no withdrawals)
+
+### Recommended API Permissions
+For **read-only portfolio tracking**:
+- **Read**: ✅ Enable
+- **Trade**: ❌ Disable
+- **Withdraw**: ❌ Disable
+
+For **full trading functionality**:
+- **Read**: ✅ Enable
+- **Trade**: ✅ Enable
+- **Withdraw**: ❌ Disable (not needed, stay secure)
+
+## 🎯 What You Can Do
 
 ### 📱 **See It In Action**
 
 ![Claude Desktop with OKX MCP Server](docs/images/claude-summary.png)
 
-*Example: Ask Claude "give me account summary" and instantly get your portfolio breakdown, asset allocation, and trading insights—all from your OKX account data.*
+*Example: Ask Claude "give me account summary" and instantly get your portfolio breakdown, asset allocation, and trading insights.*
 
-
-**Transform your trading experience with AI-powered portfolio insights.** Once configured, you can ask Claude natural language questions about your OKX account:
+Ask Claude or Copilot natural language questions about your OKX account:
 
 ### 💰 **Portfolio Management**
 - *"What's my current portfolio balance?"*
 - *"Show me my asset allocation"*
 - *"Which coins do I own and how much are they worth?"*
-- *"What's my biggest position by value?"*
-
-### 📊 **Trading Analysis** 
-- *"Show me my open positions with P&L"*
-- *"What orders do I have pending?"*
-- *"Analyze my BTC trading history from last month"*
-- *"How did my ETH trades perform this week?"*
-
-### 🎯 **Smart Insights**
 - *"What's my total unrealized profit/loss?"*
-- *"Which assets have gained the most value?"*
-- *"Give me a summary of my trading activity"*
-- *"How is my portfolio performing today?"*
 
-### 🔍 **Detailed Reporting**
-- *"Create a detailed report of my portfolio"*
-- *"Show me all my completed trades for BTC-USDT"*
-- *"What's my trading volume for this month?"*
-- *"Break down my portfolio by percentage"*
+### 📊 **Market Analysis**
+- *"What's the current BTC-USDT price?"*
+- *"Show me available futures contracts for ETH"*
+- *"Get me the ticker for BTC-USD-SWAP perpetual"*
+- *"What spot trading pairs are available?"*
 
-**The AI can provide instant analysis, generate insights, and help you make informed trading decisions—all through simple conversation.**
+### 💹 **Spot Trading**
+- *"Buy 100 USDT worth of BTC at market price"*
+- *"Place a limit order to sell 0.01 BTC at $100,000"*
+- *"Cancel my open order for ETH-USDT"*
+- *"Show me all my pending spot orders"*
 
-## Quick Start
+### � **Futures Trading**
+- *"Open a long BTC futures position with 10x leverage"*
+- *"Show me my current futures positions"*
+- *"What's the liquidation price for my ETH position?"*
+- *"Close my BTC-USD-250328 long position"*
+
+### 🎯 **Trading Analysis**
+- *"Show me my open positions with P&L"*
+- *"Analyze my BTC trading history from last month"*
+- *"Create a detailed report of my portfolio performance"*
+- *"What orders do I have pending?"*
+
+**Transform your trading with AI-powered insights and execution—all through natural conversation.**
+
+## 🚀 Quick Start
 
 ### Step 1: Create OKX API Credentials
 
@@ -62,19 +90,26 @@ A Model Context Protocol (MCP) server that provides access to OKX trading and po
    - **New users**: Sign up at [OKX.com](https://okx.com/join/16742056) and complete account verification
 
 2. **Open API Management**:
-   - Navigate directly to: [https://www.okx.com/account/my-api](https://www.okx.com/account/my-api)
+   - Navigate to: [https://www.okx.com/account/my-api](https://www.okx.com/account/my-api)
 
 3. **Create Your API Key**:
    - Click **"Create API Key"**
    - Enter a descriptive name (e.g., "MCP Server")
    - Create and save a secure **passphrase** (you'll need this later)
 
-4. **Set Read-Only Permissions**:
-   - **Read**: ✅ **Enable** (required for portfolio access)
-   - **Trade**: ❌ **Disable** (not needed for this MCP server)
-   - **Withdraw**: ❌ **Disable** (not needed for this MCP server)
+4. **Set Permissions**:
+   
+   **For Read-Only Access (Portfolio Tracking Only):**
+   - **Read**: ✅ **Enable**
+   - **Trade**: ❌ **Disable**
+   - **Withdraw**: ❌ **Disable**
+   
+   **For Full Trading (Recommended):**
+   - **Read**: ✅ **Enable**
+   - **Trade**: ✅ **Enable** (required for spot/futures trading)
+   - **Withdraw**: ❌ **Disable** (keep this disabled for security)
 
-5. **Generate and Copy Credentials**:
+5. **Generate and Save Credentials**:
    - Click **"Submit All"** to create the API key
    - Click **"Show info"** to reveal your credentials
    - Click **"Copy API key info"** to copy all details
@@ -85,24 +120,16 @@ A Model Context Protocol (MCP) server that provides access to OKX trading and po
    secretkey = "ABCD1234EFGH5678IJKL9012MNOP3456"
    IP = ""
    API key name = "MCP Server"
-   Permissions = "Read"
+   Permissions = "Read, Trade"
    ```
 
 6. **Secure Your Credentials**:
-   - Save the **API Key**, **Secret Key**, and **Passphrase** in a secure location
+   - Save the **API Key**, **Secret Key**, and **Passphrase** securely
    - ⚠️ **Critical**: The Secret Key is only shown once - save it immediately!
-   - These credentials will be used to configure Claude Desktop in the next step
 
-### Step 2: Install Prerequisites
+### Step 2: Install Node.js (if needed)
 
-Before configuring Claude Desktop, you need to install Node.js.
-
-#### Install Node.js
-
-**Option 1: Download from Official Website**
-1. Visit [https://nodejs.org](https://nodejs.org/download)
-2. Download the **LTS (Long Term Support)** version for your operating system
-3. Run the installer and follow the setup wizard
+Visit [https://nodejs.org](https://nodejs.org/download) and download the **LTS version** for your operating system.
 
 ### Step 3: Configure Claude Desktop
 
@@ -204,147 +231,266 @@ If you're using VS Code with GitHub Copilot, you can configure the OKX MCP serve
 
 **Note**: The server must be built (`npm run build`) before it can be used with VS Code.
 
-## Available Tools
+## 📦 Available Tools
 
-This MCP server provides the following tools for AI assistants:
+The MCP server provides **14 tools** organized into three categories:
 
-### Portfolio & Account Management
+### Portfolio & Account Management (5 tools)
 
-#### 1. Get Account Summary
-- **Tool**: `get_account_summary`
-- **Description**: Get aggregated portfolio metrics including total value and asset allocation
-- **Parameters**: None
+<details>
+<summary><b>get_account_summary</b> - Get aggregated portfolio metrics</summary>
 
-#### 2. Get Portfolio
-- **Tool**: `get_portfolio`
-- **Description**: Get detailed information about all assets in your account
-- **Parameters**: None
-- **Returns**: List of currencies with balances, available amounts, and USDT values
+**Parameters:** None
 
-#### 3. Get Positions
-- **Tool**: `get_positions`
-- **Description**: Get all open derivative trading positions
-- **Parameters**: None
-- **Returns**: Position details including size, entry price, and unrealized P&L
+**Returns:** Total account value, asset allocation, performance metrics
 
-#### 4. Get Open Orders
-- **Tool**: `get_open_orders`
-- **Description**: Get all currently open trading orders
-- **Parameters**: None
-- **Returns**: Order details including symbol, type, price, and status
+**Example:**
+```
+"Show me my account summary"
+```
+</details>
 
-#### 5. Get Order History
-- **Tool**: `get_order_history`
-- **Description**: Get historical filled orders for analysis
-- **Parameters**:
-  - `instId` (required): Instrument ID (e.g., "BTC-USDT")
-  - `begin` (optional): Start timestamp
-  - `end` (optional): End timestamp
-- **Returns**: Historical order data with execution details
+<details>
+<summary><b>get_portfolio</b> - Get detailed asset balances</summary>
 
-### Spot Trading
+**Parameters:** None
 
-#### 6. Get Spot Instruments
-- **Tool**: `get_spot_instruments`
-- **Description**: Get available spot trading pairs and their specifications
-- **Parameters**:
-  - `instId` (optional): Specific instrument ID to filter
-- **Returns**: Instrument details including min/max sizes, tick size, and trading state
+**Returns:** List of all currencies with balances, available amounts, and USDT values
 
-#### 7. Get Spot Ticker
-- **Tool**: `get_spot_ticker`
-- **Description**: Get real-time market data for a spot trading pair
-- **Parameters**:
-  - `instId` (required): Trading pair (e.g., "BTC-USDT")
-- **Returns**: Current price, bid/ask, 24h volume, and other market data
+**Example:**
+```
+"What assets do I have in my portfolio?"
+```
+</details>
 
-#### 8. Place Spot Order
-- **Tool**: `place_spot_order`
-- **Description**: Place a spot trading order
-- **Parameters**:
-  - `instId` (required): Trading pair (e.g., "BTC-USDT")
-  - `side` (required): "buy" or "sell"
-  - `ordType` (required): "market", "limit", "post_only", "fok", or "ioc"
-  - `sz` (required): Quantity
-  - `px` (conditional): Price (required for limit orders)
-  - `tgtCcy` (optional): "base_ccy" or "quote_ccy"
-  - `clOrdId` (optional): Client order ID
-- **Returns**: Order result with order ID
+<details>
+<summary><b>get_positions</b> - Get all derivative positions</summary>
 
-#### 9. Cancel Spot Order
-- **Tool**: `cancel_spot_order`
-- **Description**: Cancel a pending spot order
-- **Parameters**:
-  - `instId` (required): Trading pair
-  - `ordId` (optional): OKX order ID (use this OR clOrdId)
-  - `clOrdId` (optional): Client order ID (use this OR ordId)
-- **Returns**: Cancellation result
+**Parameters:** None
 
-### Futures Trading
+**Returns:** All open derivative positions with entry price, size, and unrealized P&L
 
-#### 10. Get Futures Instruments
-- **Tool**: `get_futures_instruments`
-- **Description**: Get available futures contracts and their specifications
-- **Parameters**:
-  - `uly` (optional): Underlying asset (e.g., "BTC-USD")
-  - `instFamily` (optional): Instrument family
-  - `instId` (optional): Specific instrument ID
-- **Returns**: Contract specifications including leverage, expiration, and settlement details
+**Example:**
+```
+"Show me my open positions"
+```
+</details>
 
-#### 11. Get Futures Ticker
-- **Tool**: `get_futures_ticker`
-- **Description**: Get real-time market data for a futures contract
-- **Parameters**:
-  - `instId` (required): Contract ID (e.g., "BTC-USD-250328", "ETH-USDT-SWAP")
-- **Returns**: Current price, bid/ask, 24h volume, and other market data
+<details>
+<summary><b>get_open_orders</b> - Get all pending orders</summary>
 
-#### 12. Place Futures Order
-- **Tool**: `place_futures_order`
-- **Description**: Place a futures order with leverage support
-- **Parameters**:
-  - `instId` (required): Contract ID
-  - `side` (required): "buy" or "sell"
-  - `ordType` (required): "market", "limit", "post_only", "fok", or "ioc"
-  - `sz` (required): Quantity in contracts
-  - `px` (conditional): Price (required for limit orders)
-  - `tdMode` (required): "cross" or "isolated"
-  - `posSide` (optional): "long", "short", or "net"
-  - `ccy` (optional): Margin currency
-  - `clOrdId` (optional): Client order ID
-  - `reduceOnly` (optional): Only reduce positions
-- **Returns**: Order result with order ID
+**Parameters:** None
 
-#### 13. Cancel Futures Order
-- **Tool**: `cancel_futures_order`
-- **Description**: Cancel a pending futures order
-- **Parameters**:
-  - `instId` (required): Contract ID
-  - `ordId` (optional): OKX order ID (use this OR clOrdId)
-  - `clOrdId` (optional): Client order ID (use this OR ordId)
-- **Returns**: Cancellation result
+**Returns:** All currently open orders across all instruments
 
-#### 14. Get Futures Positions
-- **Tool**: `get_futures_positions`
-- **Description**: Get current futures positions with detailed metrics
-- **Parameters**:
-  - `instId` (optional): Filter by specific contract
-  - `posId` (optional): Filter by position ID
-- **Returns**: Position details including leverage, PnL, liquidation price, and margin
+**Example:**
+```
+"What orders do I have pending?"
+```
+</details>
 
-## Trading Documentation
+<details>
+<summary><b>get_order_history</b> - Get historical filled orders</summary>
 
-For detailed information about trading features:
+**Parameters:**
+- `instId` (required): Instrument ID (e.g., "BTC-USDT")
+- `begin` (optional): Start timestamp in milliseconds
+- `end` (optional): End timestamp in milliseconds
 
-- **[Spot Trading Guide](docs/SPOT_TRADING.md)** - Complete guide to spot trading features
-- **[Futures Trading Guide](docs/FUTURES_TRADING.md)** - Complete guide to futures trading with leverage
+**Returns:** Historical order data with execution details
 
-## Development
+**Example:**
+```
+"Show my BTC-USDT trading history from last month"
+```
+</details>
+
+### Spot Trading (4 tools)
+
+<details>
+<summary><b>get_spot_instruments</b> - Get available spot trading pairs</summary>
+
+**Parameters:**
+- `instId` (optional): Specific instrument to query
+
+**Returns:** Trading rules including min/max order sizes, tick size, lot size, and trading state
+
+**Example:**
+```
+"What are the trading rules for BTC-USDT?"
+```
+</details>
+
+<details>
+<summary><b>get_spot_ticker</b> - Get real-time spot market data</summary>
+
+**Parameters:**
+- `instId` (required): Trading pair (e.g., "BTC-USDT")
+
+**Returns:** Last price, bid/ask, 24h volume, high/low, and other market data
+
+**Example:**
+```
+"What's the current price of BTC-USDT?"
+```
+</details>
+
+<details>
+<summary><b>place_spot_order</b> - Place a spot trading order</summary>
+
+**Parameters:**
+- `instId` (required): Trading pair (e.g., "BTC-USDT")
+- `side` (required): "buy" or "sell"
+- `ordType` (required): "market", "limit", "post_only", "fok", or "ioc"
+- `sz` (required): Quantity to trade
+- `px` (conditional): Price (required for limit orders)
+- `tgtCcy` (optional): "base_ccy" or "quote_ccy" (default: base_ccy)
+- `clOrdId` (optional): Client order ID (max 32 characters)
+
+**Returns:** Order result with OKX order ID
+
+**Example:**
+```
+"Buy 100 USDT worth of BTC at market price"
+"Place a limit order to sell 0.01 BTC at 95000 USDT"
+```
+</details>
+
+<details>
+<summary><b>cancel_spot_order</b> - Cancel a pending spot order</summary>
+
+**Parameters:**
+- `instId` (required): Trading pair
+- `ordId` (optional): OKX order ID (use this OR clOrdId)
+- `clOrdId` (optional): Client order ID (use this OR ordId)
+
+**Returns:** Cancellation confirmation
+
+**Example:**
+```
+"Cancel my pending BTC-USDT order 123456789"
+```
+</details>
+
+### Futures Trading (5 tools)
+
+<details>
+<summary><b>get_futures_instruments</b> - Get available futures contracts</summary>
+
+**Parameters:**
+- `uly` (optional): Underlying asset (e.g., "BTC-USD")
+- `instFamily` (optional): Instrument family
+- `instId` (optional): Specific contract ID
+
+**Returns:** Contract specifications including leverage options, contract value, settlement currency, expiration time, and trading limits
+
+**Example:**
+```
+"Show me all BTC futures contracts"
+"What are the specs for BTC-USD-250328?"
+```
+</details>
+
+<details>
+<summary><b>get_futures_ticker</b> - Get real-time futures market data</summary>
+
+**Parameters:**
+- `instId` (required): Contract ID (e.g., "BTC-USD-250328", "ETH-USDT-SWAP")
+
+**Returns:** Last price, bid/ask, 24h volume, high/low, and other market data
+
+**Example:**
+```
+"What's the current price of BTC-USD-SWAP?"
+```
+</details>
+
+<details>
+<summary><b>place_futures_order</b> - Place a futures order with leverage</summary>
+
+**Parameters:**
+- `instId` (required): Contract ID (e.g., "BTC-USD-250328", "ETH-USDT-SWAP")
+- `side` (required): "buy" (open long/close short) or "sell" (open short/close long)
+- `ordType` (required): "market", "limit", "post_only", "fok", or "ioc"
+- `sz` (required): Quantity in contracts
+- `px` (conditional): Price per contract (required for limit orders)
+- `tdMode` (required): "cross" (cross margin) or "isolated" (isolated margin)
+- `posSide` (optional): "long", "short", or "net" (default: net)
+- `ccy` (optional): Margin currency
+- `clOrdId` (optional): Client order ID
+- `reduceOnly` (optional): Only reduce existing positions
+
+**Returns:** Order result with OKX order ID
+
+**Example:**
+```
+"Open a long position on BTC-USD-SWAP with 10x leverage using cross margin"
+"Close my BTC-USD-250328 long position at market"
+```
+</details>
+
+<details>
+<summary><b>cancel_futures_order</b> - Cancel a pending futures order</summary>
+
+**Parameters:**
+- `instId` (required): Contract ID
+- `ordId` (optional): OKX order ID (use this OR clOrdId)
+- `clOrdId` (optional): Client order ID (use this OR ordId)
+
+**Returns:** Cancellation confirmation
+
+**Example:**
+```
+"Cancel my pending futures order 987654321"
+```
+</details>
+
+<details>
+<summary><b>get_futures_positions</b> - Get detailed futures positions</summary>
+
+**Parameters:**
+- `instId` (optional): Filter by specific contract
+- `posId` (optional): Filter by position ID
+
+**Returns:** Comprehensive position data including:
+- Position size and available amount
+- Entry price and mark price
+- Unrealized P&L and P&L ratio
+- Current leverage
+- **Liquidation price** (critical for risk management)
+- Margin usage and margin ratio
+- Auto-deleveraging (ADL) indicator
+- Greeks (for options)
+
+**Example:**
+```
+"Show me all my futures positions"
+"What's the liquidation price for my ETH position?"
+```
+</details>
+
+---
+
+## 📚 Documentation
+
+For detailed usage guides and best practices:
+
+- **[Spot Trading Guide](docs/SPOT_TRADING.md)** - Complete guide to spot trading features, order types, and examples
+- **[Futures Trading Guide](docs/FUTURES_TRADING.md)** - Comprehensive guide to leverage trading, margin modes, risk management, and trading strategies
+- **[Implementation Summary](docs/IMPLEMENTATION_SUMMARY.md)** - Technical implementation details and architecture
+- **[Changelog](docs/CHANGELOG.md)** - Version history and updates
+- **[Security](docs/SECURITY.md)** - Security best practices and considerations
+
+
+---
+
+## 🛠️ Development
 
 ### Local Development
 
 ```bash
 # Clone the repository
-git clone https://github.com/maxbarinov/okx-mcp.git
+git clone https://github.com/tohoff82/okx-mcp.git
 cd okx-mcp
 
 # Install dependencies
@@ -354,70 +500,11 @@ npm install
 cp .env.example .env
 # Edit .env with your OKX API credentials
 
+# Build the project
+npm run build
+
 # Run in development mode
 npm run dev
-```
-
-### Running as Background Daemon (macOS)
-
-For local development, you can run the MCP server as a background daemon service using the included `run_dev.sh` script. This is useful for keeping the server running continuously while you work on other tasks.
-
-#### Quick Start
-
-```bash
-# Make the script executable (first time only)
-chmod +x run_dev.sh
-
-# Start the server as a daemon
-./run_dev.sh start
-```
-
-#### Available Commands
-
-```bash
-./run_dev.sh start    # Start the server in background
-./run_dev.sh stop     # Stop the running server
-./run_dev.sh restart  # Restart the server
-./run_dev.sh status   # Check server status and view recent logs
-./run_dev.sh logs     # Follow server logs in real-time
-```
-
-#### Features
-
-- **Process Management**: Safely starts/stops the server with PID tracking
-- **Log Management**: Separate log files for stdout (`okx-mcp.log`) and stderr (`okx-mcp.error.log`)
-- **Auto-Build**: Automatically builds the project if needed before starting
-- **Environment Loading**: Loads environment variables from `.env` file
-- **Status Monitoring**: Check if the server is running and view recent activity
-- **Graceful Shutdown**: Handles server shutdown with fallback to force kill if needed
-
-#### Log Files
-
-The daemon creates the following files:
-- `.okx-mcp.pid` - Process ID file for tracking the running server
-- `okx-mcp.log` - Standard output logs
-- `okx-mcp.error.log` - Error logs
-
-#### Usage Example
-
-```bash
-# Start the server
-./run_dev.sh start
-
-# Check if it's running
-./run_dev.sh status
-
-# View logs in real-time
-./run_dev.sh logs
-
-# Stop the server when done
-./run_dev.sh stop
-```
-
-### Building
-
-```bash
-npm run build
 ```
 
 ### Project Structure
@@ -425,37 +512,165 @@ npm run build
 ```
 src/
 ├── services/
-│   └── okxApiClient.ts    # OKX API client wrapper
-└── tools/                # MCP tool implementations
-    ├── get_account_summary.ts
-    ├── get_portfolio.ts
-    ├── get_positions.ts
-    ├── get_open_orders.ts
-    └── get_order_history.ts
+│   └── okxApiClient.ts          # OKX API client with rate limiting
+└── tools/                       # MCP tool implementations
+    ├── get_account_summary.ts   # Account metrics aggregation
+    ├── get_portfolio.ts         # Asset balances
+    ├── get_positions.ts         # Derivative positions
+    ├── get_open_orders.ts       # Pending orders
+    ├── get_order_history.ts     # Historical orders
+    ├── get_spot_instruments.ts  # Spot trading pairs
+    ├── get_spot_ticker.ts       # Spot market data
+    ├── place_spot_order.ts      # Spot order placement
+    ├── cancel_spot_order.ts     # Spot order cancellation
+    ├── get_futures_instruments.ts # Futures contracts
+    ├── get_futures_ticker.ts    # Futures market data
+    ├── place_futures_order.ts   # Futures order placement
+    ├── cancel_futures_order.ts  # Futures order cancellation
+    └── get_futures_positions.ts # Futures position details
 ```
 
-## Contributing
+### Running as Background Daemon (macOS/Linux)
+
+For local development, run the MCP server as a background daemon:
+
+```bash
+# Make the script executable (first time only)
+chmod +x run_dev.sh
+
+# Start the server in background
+./run_dev.sh start
+
+# Check server status and view recent logs
+./run_dev.sh status
+
+# Follow logs in real-time
+./run_dev.sh logs
+
+# Stop the server
+./run_dev.sh stop
+
+# Restart the server
+./run_dev.sh restart
+```
+
+**Features:**
+- Process management with PID tracking
+- Separate log files (stdout/stderr)
+- Auto-build before starting
+- Environment variable loading
+- Graceful shutdown
+
+**Log Files:**
+- `.okx-mcp.pid` - Process ID
+- `okx-mcp.log` - Standard output
+- `okx-mcp.error.log` - Error logs
+
+### Building
+
+```bash
+npm run build
+```
+
+Compiles TypeScript to JavaScript in the `dist/` directory.
+
+### Technology Stack
+
+- **Runtime**: Node.js 20+
+- **Language**: TypeScript 5.9+
+- **Framework**: [xmcp](https://xmcp.dev/) - MCP server framework
+- **API Client**: [okx-api](https://github.com/tiagosiebler/okx-api) - Official OKX API wrapper
+- **Validation**: Zod - Schema validation
+- **Build Tool**: SWC - Fast TypeScript compiler
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome! Please follow these steps:
 
 1. Fork the repository
-2. Create a feature branch
-3. Make your changes
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Make your changes with clear commit messages
 4. Add tests if applicable
-5. Submit a pull request
+5. Ensure `npm run build` succeeds
+6. Submit a pull request
 
-## License
+### Development Guidelines
 
-MIT
+- Follow existing code style and patterns
+- Add proper error handling
+- Include JSDoc comments for public APIs
+- Update documentation for new features
+- Test with small amounts first
 
-## Support
+---
 
-If you encounter any issues or have questions:
+## 📄 License
 
-1. Check the [GitHub Issues](https://github.com/maxbarinov/okx-mcp/issues)
-2. Create a new issue with detailed information about your problem
-3. Include your environment details and error messages (without sensitive data)
+MIT License - see [LICENSE](LICENSE) file for details.
 
-## Related Projects
+---
 
-- [Model Context Protocol](https://modelcontextprotocol.io/)
-- [xmcp Framework](https://xmcp.dev/)
-- [OKX API Documentation](https://www.okx.com/docs-v5/en/)
+## 🆘 Support
+
+If you encounter issues or have questions:
+
+1. **Check Documentation**: Review the [docs/](docs/) folder for detailed guides
+2. **Search Issues**: Look through [GitHub Issues](https://github.com/tohoff82/okx-mcp/issues) for similar problems
+3. **Create an Issue**: Open a new issue with:
+   - Clear description of the problem
+   - Steps to reproduce
+   - Environment details (OS, Node.js version)
+   - Error messages (redact sensitive data!)
+   - Expected vs actual behavior
+
+### Common Issues
+
+- **"Invalid API credentials"** - Verify your API key format and permissions
+- **"Rate limit exceeded"** - The client handles this automatically; wait and retry
+- **"Insufficient margin"** - Ensure you have enough balance for the trade
+- **"Invalid contract ID"** - Check instrument IDs with `get_futures_instruments`
+
+---
+
+## ⚠️ Disclaimer
+
+**USE AT YOUR OWN RISK**
+
+- Cryptocurrency trading carries significant financial risk
+- Futures trading with leverage can result in substantial losses
+- This software is provided "as is" without warranties
+- Always test with small amounts first
+- Never trade more than you can afford to lose
+- The authors are not responsible for any financial losses
+
+**Security Reminders:**
+- Never share your API keys
+- Keep API withdraw permissions disabled
+- Use isolated margin for risk control
+- Monitor liquidation prices closely
+- Set stop-loss orders for protection
+
+---
+
+## 🌟 Acknowledgments
+
+- **[xmcp Framework](https://xmcp.dev/)** - MCP server framework
+- **[Model Context Protocol](https://modelcontextprotocol.io/)** - Protocol specification
+- **[okx-api](https://github.com/tiagosiebler/okx-api)** - OKX API wrapper by tiagosiebler
+- **[OKX](https://www.okx.com)** - Cryptocurrency exchange platform
+- **[Anthropic](https://www.anthropic.com)** - Claude AI assistant
+
+---
+
+## 🔗 Links
+
+- **Repository**: [https://github.com/tohoff82/okx-mcp](https://github.com/tohoff82/okx-mcp)
+- **NPM Package**: [https://www.npmjs.com/package/okx-mcp](https://www.npmjs.com/package/okx-mcp)
+- **OKX API Docs**: [https://www.okx.com/docs-v5/en/](https://www.okx.com/docs-v5/en/)
+- **MCP Documentation**: [https://modelcontextprotocol.io/](https://modelcontextprotocol.io/)
+
+---
+
+**Built with ❤️ for the crypto trading community**
