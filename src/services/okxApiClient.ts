@@ -4,8 +4,25 @@ const API_KEY = process.env.OKX_API_KEY;
 const API_SECRET = process.env.OKX_API_SECRET;
 const API_PASSPHRASE = process.env.OKX_API_PASSPHRASE;
 
+// Validate API credentials exist
 if (!API_KEY || !API_SECRET || !API_PASSPHRASE) {
   throw new Error("OKX API credentials are not set in the .env file");
+}
+
+// Validate API credential formats
+const API_KEY_REGEX = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
+const API_SECRET_REGEX = /^[A-Za-z0-9+/]{40,}={0,2}$/;
+
+if (!API_KEY_REGEX.test(API_KEY)) {
+  throw new Error("Invalid OKX API Key format. Expected UUID format.");
+}
+
+if (!API_SECRET_REGEX.test(API_SECRET)) {
+  throw new Error("Invalid OKX API Secret format. Expected base64 string.");
+}
+
+if (API_PASSPHRASE.length < 8 || API_PASSPHRASE.length > 32) {
+  throw new Error("Invalid OKX API Passphrase. Must be between 8-32 characters.");
 }
 
 const client = new RestClient({
@@ -14,8 +31,43 @@ const client = new RestClient({
   apiPass: API_PASSPHRASE,
 });
 
+// Rate limiting implementation
+class RateLimiter {
+  private requests: number[] = [];
+  private readonly maxRequests: number;
+  private readonly timeWindow: number;
+
+  constructor(maxRequests: number = 10, timeWindowMs: number = 1000) {
+    this.maxRequests = maxRequests;
+    this.timeWindow = timeWindowMs;
+  }
+
+  async checkLimit(): Promise<void> {
+    const now = Date.now();
+    // Remove requests older than the time window
+    this.requests = this.requests.filter(
+      (timestamp) => now - timestamp < this.timeWindow
+    );
+
+    if (this.requests.length >= this.maxRequests) {
+      const oldestRequest = this.requests[0];
+      const waitTime = this.timeWindow - (now - oldestRequest);
+      throw new Error(
+        `Rate limit exceeded. Please wait ${Math.ceil(
+          waitTime / 1000
+        )} seconds before making another request.`
+      );
+    }
+
+    this.requests.push(now);
+  }
+}
+
+const rateLimiter = new RateLimiter(10, 1000); // 10 requests per second
+
 export class OkxApiClient {
   async getPortfolio() {
+    await rateLimiter.checkLimit();
     try {
       const response = await client.getBalance();
       const details = response[0].details;
@@ -55,6 +107,7 @@ export class OkxApiClient {
   }
 
   async getOpenOrders() {
+    await rateLimiter.checkLimit();
     try {
       const response = await client.getOrderList();
       return response.map((order) => ({
@@ -73,6 +126,7 @@ export class OkxApiClient {
   }
 
   async getOrderHistory(instId: string, begin?: number, end?: number) {
+    await rateLimiter.checkLimit();
     try {
       const response = await client.getOrderHistory({
         instType: "SPOT",
@@ -95,6 +149,7 @@ export class OkxApiClient {
   }
 
   async getPositions() {
+    await rateLimiter.checkLimit();
     try {
       const response = await client.getPositions();
       return response.map((position) => ({

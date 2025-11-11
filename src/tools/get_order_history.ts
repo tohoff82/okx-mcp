@@ -5,15 +5,22 @@ import { OkxApiClient } from "../services/okxApiClient";
 const okxApiClient = new OkxApiClient();
 
 export const schema = {
-  instId: z.string().describe("Instrument ID (symbol), e.g. BTC-USDT"),
+  instId: z
+    .string()
+    .regex(/^[A-Z0-9]+-[A-Z0-9]+$/, "Invalid instrument ID format. Must be like BTC-USDT")
+    .describe("Instrument ID (symbol), e.g. BTC-USDT"),
   begin: z
     .number()
+    .int()
+    .positive()
     .optional()
-    .describe("the beginning of the time range in timestamp format"),
+    .describe("the beginning of the time range in timestamp format (milliseconds)"),
   end: z
     .number()
+    .int()
+    .positive()
     .optional()
-    .describe("the end of the time range in timestamp format"),
+    .describe("the end of the time range in timestamp format (milliseconds)"),
 };
 
 export const metadata = {
