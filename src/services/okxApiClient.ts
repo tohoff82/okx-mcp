@@ -11,14 +11,16 @@ if (!API_KEY || !API_SECRET || !API_PASSPHRASE) {
 
 // Validate API credential formats
 const API_KEY_REGEX = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
-const API_SECRET_REGEX = /^[A-Za-z0-9+/]{40,}={0,2}$/;
+const API_SECRET_BASE64_REGEX = /^[A-Za-z0-9+/]{40,}={0,2}$/;
+const API_SECRET_HEX_REGEX = /^[A-F0-9]{32,}$/;
 
 if (!API_KEY_REGEX.test(API_KEY)) {
   throw new Error("Invalid OKX API Key format. Expected UUID format.");
 }
 
-if (!API_SECRET_REGEX.test(API_SECRET)) {
-  throw new Error("Invalid OKX API Secret format. Expected base64 string.");
+// Accept both base64 (production) and hex (demo/testnet) API secret formats
+if (!API_SECRET_BASE64_REGEX.test(API_SECRET) && !API_SECRET_HEX_REGEX.test(API_SECRET)) {
+  throw new Error("Invalid OKX API Secret format. Expected base64 or hex string.");
 }
 
 if (API_PASSPHRASE.length < 8 || API_PASSPHRASE.length > 32) {

@@ -150,6 +150,60 @@ Before configuring Claude Desktop, you need to install Node.js.
    - Try asking: *"Show my portfolio"* or *"Get my account summary"*
    - If successful, Claude will retrieve and display your OKX account data
 
+### Step 3 (Alternative): Configure VS Code with GitHub Copilot
+
+If you're using VS Code with GitHub Copilot, you can configure the OKX MCP server in your VS Code settings:
+
+1. **Locate your MCP configuration file**:
+   - **macOS**: `~/Library/Application Support/Code/User/mcp.json`
+   - **Windows**: `%APPDATA%\Code\User\mcp.json`
+   - **Linux**: `~/.config/Code/User/mcp.json`
+
+2. **Add OKX MCP Server Configuration**:
+   ```json
+   {
+     "servers": {
+       "okx-mcp": {
+         "command": "node",
+         "args": [
+           "/absolute/path/to/okx-mcp/dist/stdio.js"
+         ],
+         "env": {
+           "OKX_API_KEY": "your_api_key_here",
+           "OKX_API_SECRET": "your_secret_key_here",
+           "OKX_API_PASSPHRASE": "your_passphrase_here"
+         },
+         "type": "stdio"
+       }
+     }
+   }
+   ```
+
+3. **Update the Configuration**:
+   - Replace `/absolute/path/to/okx-mcp/dist/stdio.js` with the actual path to your built server
+   - Replace `your_api_key_here` with your actual **API Key**
+   - Replace `your_secret_key_here` with your actual **Secret Key**
+   - Replace `your_passphrase_here` with your actual **Passphrase**
+   - Save the file
+
+4. **Build the Server** (if not already built):
+   ```bash
+   cd /path/to/okx-mcp
+   npm install
+   npm run build
+   ```
+
+5. **Reload VS Code**:
+   - Press `Cmd+Shift+P` (macOS) or `Ctrl+Shift+P` (Windows/Linux)
+   - Type "Developer: Reload Window" and press Enter
+
+6. **Test the Integration**:
+   - Open GitHub Copilot Chat in VS Code
+   - Try asking: *"Show me my OKX portfolio"* or *"Get my account summary"*
+   - The MCP server will start automatically when Copilot uses it
+
+**Note**: The server must be built (`npm run build`) before it can be used with VS Code.
+
 ## Available Tools
 
 This MCP server provides the following tools for AI assistants:
@@ -204,6 +258,62 @@ cp .env.example .env
 
 # Run in development mode
 npm run dev
+```
+
+### Running as Background Daemon (macOS)
+
+For local development, you can run the MCP server as a background daemon service using the included `run_dev.sh` script. This is useful for keeping the server running continuously while you work on other tasks.
+
+#### Quick Start
+
+```bash
+# Make the script executable (first time only)
+chmod +x run_dev.sh
+
+# Start the server as a daemon
+./run_dev.sh start
+```
+
+#### Available Commands
+
+```bash
+./run_dev.sh start    # Start the server in background
+./run_dev.sh stop     # Stop the running server
+./run_dev.sh restart  # Restart the server
+./run_dev.sh status   # Check server status and view recent logs
+./run_dev.sh logs     # Follow server logs in real-time
+```
+
+#### Features
+
+- **Process Management**: Safely starts/stops the server with PID tracking
+- **Log Management**: Separate log files for stdout (`okx-mcp.log`) and stderr (`okx-mcp.error.log`)
+- **Auto-Build**: Automatically builds the project if needed before starting
+- **Environment Loading**: Loads environment variables from `.env` file
+- **Status Monitoring**: Check if the server is running and view recent activity
+- **Graceful Shutdown**: Handles server shutdown with fallback to force kill if needed
+
+#### Log Files
+
+The daemon creates the following files:
+- `.okx-mcp.pid` - Process ID file for tracking the running server
+- `okx-mcp.log` - Standard output logs
+- `okx-mcp.error.log` - Error logs
+
+#### Usage Example
+
+```bash
+# Start the server
+./run_dev.sh start
+
+# Check if it's running
+./run_dev.sh status
+
+# View logs in real-time
+./run_dev.sh logs
+
+# Stop the server when done
+./run_dev.sh stop
 ```
 
 ### Building

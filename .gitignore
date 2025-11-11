@@ -4,6 +4,10 @@ node_modules/
 .xmcp
 xmcp-env.d.ts
 
+# User excluded
+*.pid
+*.log
+
 # Environment variables
 .env
 
